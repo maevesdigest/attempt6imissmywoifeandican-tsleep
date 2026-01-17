@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Samantha</title>
+    <style>
+        :root {
+            --bg-night: linear-gradient(to bottom, #0f172a, #1e293b);
+            --bg-day: linear-gradient(to bottom, #7dd3fc, #fde047);
+            --text-night: #f8fafc;
+            --text-day: #1e293b;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 1s ease;
+            overflow: hidden;
+        }
+
+        body.night {
+            background: var(--bg-night);
+            color: var(--text-night);
+        }
+
+        body.day {
+            background: var(--bg-day);
+            color: var(--text-day);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Toggle Switch Styling */
+        .toggle-wrapper {
+            margin-bottom: 30px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+            background-color: #334155;
+            border-radius: 30px;
+            transition: 0.4s;
+        }
+
+        .switch:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: #f1f5f9;
+            transition: 0.4s;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        body.day .switch {
+            background-color: #fbbf24;
+        }
+
+        body.day .switch:before {
+            transform: translateX(30px);
+            background-color: #fff;
+        }
+
+        /* Text Content */
+        .intro-text {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .main-message {
+            max-width: 800px;
+            font-size: 1rem;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1.5s ease;
+            font-style: italic;
+        }
+
+        body.day .main-message {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stars for night mode */
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        body.day .star {
+            display: none;
+        }
+    </style>
+</head>
+<body class="night">
+
+    <div id="stars-container"></div>
+
+    <div class="container">
+        <div class="toggle-wrapper" onclick="toggleTheme()">
+            <div class="switch"></div>
+        </div>
+
+        <div class="intro-text">
+            I have no phrase worthy of you, only this trembling attempt, I coded this with earnest intent and a regrettably unreliable memory—believing love will not insist on completeness.
+        </div>
+
+        <div class="main-message">
+            "I carry a reverence for you that borders on disbelief, as though loving you were a privilege I was never meant to earn. I look at my life and still marvel that you stand within it, entirely real. my life feels more like itself because of you. nothing feels excessive; nothing feels lacking. I no longer imagine the days ahead as trials to endure. now, wherever I look and see you, I see home, I see peace, I see the life I've been hoping for. wherever you stand, my journey feels soft and sure. I look ahead now, and all I see is you. you are the root of my being, from which all my joy and strength grow. without you, no joy is full and no moment is whole. you are the keeper of all I value, the fulfillment of all I long for. in you alone is all that my heart seeks and all that my soul desires. <br><br>
+            <strong>So, my beloved Samantha, would you walk with me through all the days granted to us in enduring love and unwavering hope, sure and unafraid?</strong>"
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            if (body.classList.contains('night')) {
+                body.classList.remove('night');
+                body.classList.add('day');
+            } else {
+                body.classList.remove('day');
+                body.classList.add('night');
+            }
+        }
+
+        // Create random background stars for night mode
+        const starsContainer = document.getElementById('stars-container');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
